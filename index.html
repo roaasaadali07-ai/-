@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إكسير البن | ELIXIR BUNN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f2;
+      --surface: #f3ebe3;
+      --card: #ffffff;
+      --ink: #2b211e;
+      --muted: #766660;
+      --accent: #b8846a;
+      --accent-dark: #8c5d46;
+      --line: rgba(43, 33, 30, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(250, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 18px;
+    }
+    .nav {
+      max-width: 1120px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .logo { font-family: 'Amiri', serif; font-size: 1.45rem; font-weight: 700; }
+    .logo span { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 16px; font-size: 0.9rem; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; }
+    @media (max-width: 680px) { .nav-links { display: none; } }
+
+    .cart-btn {
+      background: var(--ink); color: #fff; border: none;
+      padding: 9px 15px; border-radius: 999px; font-family: inherit;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+
+    /* Scroll Hero */
+    .scroll-track { height: 210vh; position: relative; }
+    .hero-sticky {
+      position: sticky; top: 62px; height: calc(100vh - 62px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; text-align: center; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #fff 0%, #f1e6db 68%, #e4d4c5 100%);
+    }
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 6vw, 3.3rem);
+      line-height: 1.2; margin-bottom: 8px;
+    }
+    .hero-sub { color: var(--muted); max-width: 560px; font-size: 0.96rem; margin-bottom: 18px; }
+
+    .stage-box {
+      position: relative; width: 310px; height: 295px;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .pedestal {
+      position: absolute; bottom: 0; width: 240px; height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d7c7b8, #f7efe7, #cbb8a8);
+      box-shadow: 0 18px 30px rgba(43,33,30,0.18);
+    }
+    .bag {
+      position: relative; bottom: 16px; width: 178px; height: 196px;
+      border-radius: 14px; overflow: hidden;
+      border: 1.5px solid rgba(43,33,30,0.18);
+      box-shadow: 0 20px 35px rgba(43,33,30,0.22);
+      z-index: 3; transition: transform 0.12s linear; background: #fff;
+    }
+    .bag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bag-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 22px;
+      background: rgba(43, 33, 30, 0.86);
+      transform-origin: top center; transition: transform 0.12s linear; z-index: 4;
+    }
+    .bean {
+      position: absolute; width: 16px; height: 11px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #6d4734, #2c1a12);
+      z-index: 5; will-change: transform, opacity;
+    }
+    .cardamom {
+      position: absolute; width: 14px; height: 20px; border-radius: 50%;
+      background: linear-gradient(160deg, #e5cf9b, #b5985b);
+      z-index: 5; will-change: transform, opacity;
+    }
+
+    section { max-width: 1120px; margin: auto; padding: 52px 18px; }
+    .sec-head { text-align: center; margin-bottom: 26px; }
+    .sec-head h2 { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 4.5vw, 2.35rem); }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; }
+    .grid-origins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 12px 28px rgba(43,33,30,0.05);
+    }
+    .card-media { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); display: block; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag {
+      align-self: flex-start; background: var(--surface); color: var(--accent-dark);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .price { font-weight: 800; font-size: 1.06rem; }
+    .old { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; }
+    .btn {
+      background: var(--ink); color: #fff; border: none; padding: 11px 16px;
+      border-radius: 999px; font-family: inherit; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+    .btn:hover { background: var(--accent-dark); }
+
+    .origin-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .origin-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--surface); display: block; }
+    .origin-body { padding: 14px; }
+    .origin-body h3 { font-family: 'Amiri', serif; font-size: 1.2rem; margin-bottom: 4px; }
+    .origin-body p { color: var(--muted); font-size: 0.84rem; }
+
+    .info-box {
+      background: var(--ink); color: #faf6f2; border-radius: 26px; padding: 28px 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+    }
+    .info-box h3 { color: var(--accent); font-family: 'Amiri', serif; font-size: 1.35rem; margin-bottom: 8px; }
+    .info-box p { color: rgba(250,246,242,0.84); font-size: 0.9rem; }
+
+    .drawer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; justify-content: flex-end; z-index: 100;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(390px, 100%); background: var(--bg); height: 100%;
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .cart-item {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    footer { text-align: center; padding: 26px; color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <div class="logo">إكسير <span>البن</span></div>
+      <div class="nav-links">
+        <a href="#offers">العروض</a>
+        <a href="#origins">المحاصيل</a>
+        <a href="#branches">الفروع</a>
+      </div>
+      <button class="cart-btn" id="openCart">السلة (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <div class="scroll-track" id="scrollTrack">
+    <div class="hero-sticky">
+      <h1 class="hero-title" id="heroTitle">من قلب المحمصة في الرياض</h1>
+      <p class="hero-sub" id="heroSub">اسحبي للأسفل لتشاهدي حبوب البن والهيل وهي تدخل داخل عبوة إكسير البن.</p>
+
+      <div class="stage-box">
+        <div class="bean" data-x="-105" data-y="-125" data-r="25"></div>
+        <div class="bean" data-x="102" data-y="-118" data-r="-35"></div>
+        <div class="bean" data-x="-55" data-y="-152" data-r="70"></div>
+        <div class="bean" data-x="58" data-y="-144" data-r="110"></div>
+        <div class="cardamom" data-x="-82" data-y="-82" data-r="30"></div>
+        <div class="cardamom" data-x="84" data-y="-86" data-r="-40"></div>
+
+        <div class="bag" id="coffeeBag">
+          <div class="bag-top" id="bagTop"></div>
+          <img src="1000728286.jpg" alt="أظرف قهوة مختصة قوجي إثيوبيا من إكسير البن">
+        </div>
+        <div class="pedestal"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="offers">
+    <div class="sec-head">
+      <h2>عروض ومنتجات إكسير البن</h2>
+      <p>صور المنتجات الفعلية مدمجة مع السلة والطلب عبر واتساب</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <img class="card-media" src="1000728287.webp" alt="عرض الجمعة البيضاء محصولان لجمعتك">
+        <div class="card-body">
+          <span class="tag">عرض الجمعة البيضاء</span>
+          <h3>محصولان لجمعتك</h3>
+          <p>باقة مميزة لمحبي القهوة المختصة في المنزل.</p>
+          <div class="price-row"><span class="price">113 ر.س</span><span class="old">158 ر.س</span></div>
+          <button class="btn add-btn" data-name="عرض الجمعة البيضاء — محصولان لجمعتك" data-price="113">أضف للسلة</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-media" src="1000728288.webp" alt="أظرف قهوة مختصة من إكسير البن">
+        <div class="card-body">
+          <span class="tag">أظرف مقطرة</span>
+          <h3>أظرف القهوة المختصة</h3>
+          <p>أظرف قهوة مختصة سهلة التحضير على قاعدة حجرية.</p>
+          <div class="price-row"><span class="price">45 ر.س</span></div>
+          <button class="btn add-btn" data-name="أظرف القهوة المختصة" data-price="45">أضف للسلة</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-media" src="1000728289.webp" alt="أظرف قهوة مختصة نسخة حمراء">
+        <div class="card-body">
+          <span class="tag">إصدار خاص</span>
+          <h3>أظرف المحصول المميز</h3>
+          <p>تشكيلة مختارة من إكسير البن للتحضير اليومي.</p>
+          <div class="price-row"><span class="price">45 ر.س</span></div>
+          <button class="btn add-btn" data-name="أظرف المحصول المميز" data-price="45">أضف للسلة</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="origins">
+    <div class="sec-head">
+      <h2>محاصيل 250 جم المحمصة محلياً</h2>
+      <p>بطاقات المحاصيل من واقع إكسير البن</p>
+    </div>
+    <div class="grid-origins">
+      <div class="origin-card">
+        <img src="1000728290.webp" alt="مزيج 3 في 33 من إكسير البن">
+        <div class="origin-body">
+          <h3>مزيج 3 في 33</h3>
+          <p>برازيل مجففة + كولومبيا مغسولة + إثيوبيا مجففة.</p>
+        </div>
+      </div>
+      <div class="origin-card">
+        <img src="1000728291.webp" alt="محصول كاوكا كولومبيا">
+        <div class="origin-body">
+          <h3>كاوكا – كولومبيا</h3>
+          <p>سلالة كاستيلو، معالجة بالغسل، ارتفاع 1600–1750 م.</p>
+        </div>
+      </div>
+      <div class="origin-card">
+        <img src="1000728292.webp" alt="محصول كاستيلو كولومبيا">
+        <div class="origin-body">
+          <h3>كاستيلو – كولومبيا</h3>
+          <p>قهوة فردية المصدر، ارتفاع 1800–2150 م.</p>
+        </div>
+      </div>
+      <div class="origin-card">
+        <img src="1000728293.jpg" alt="محصول سيمبا مجففة أوغندا">
+        <div class="origin-body">
+          <h3>سيمبا مجففة – أوغندا</h3>
+          <p>جبال روانزوري، SL28 وSL34، ارتفاع 1500–1800 م.</p>
+        </div>
+      </div>
+      <div class="origin-card">
+        <img src="1000728294.webp" alt="محصول هامبيلا مجففة إثيوبيا">
+        <div class="origin-body">
+          <h3>هامبيلا مجففة – إثيوبيا</h3>
+          <p>قوجي، سلالة هيرليوم، ارتفاع 1850–2200 م.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <div class="info-box">
+      <div>
+        <h3>فروع الرياض</h3>
+        <p>النخيل • الحمراء • تركي سكوير • قصر الحكم • سكة (النرجس) • الرياض بارك</p>
+      </div>
+      <div>
+        <h3>مواعيد العمل</h3>
+        <p>الأحد–الخميس: 7:00 ص – 11:30 م<br>الجمعة–السبت: 1:00 م – 11:30 م</p>
+      </div>
+      <div>
+        <h3>التواصل</h3>
+        <p>واتساب: +966 58 133 6317<br>الموقع: elixirbunn.com</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>سلة الطلبات</h3>
+        <button class="btn" id="closeCart" style="padding:6px 12px;margin:0;">إغلاق</button>
+      </div>
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto;"></div>
+      <div style="font-weight:800;">الإجمالي: <span id="cartTotal">0</span> ر.س</div>
+      <button class="btn" id="checkoutWa">إتمام الطلب عبر واتساب</button>
+    </div>
+  </div>
+
+  <footer>إكسير البن — نموذج واجهة تفاعلية</footer>
+
+  <script>
+    const WHATSAPP_NUM = "966581336317";
+    const track = document.getElementById("scrollTrack");
+    const items = document.querySelectorAll(".bean, .cardamom");
+    const bagTop = document.getElementById("bagTop");
+    const bag = document.getElementById("coffeeBag");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSub = document.getElementById("heroSub");
+
+    function onScroll() {
+      const rect = track.getBoundingClientRect();
+      const maxScroll = track.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -rect.top / Math.max(1, maxScroll)));
+
+      items.forEach((el, i) => {
+        const startX = parseFloat(el.dataset.x);
+        const startY = parseFloat(el.dataset.y);
+        const rot = parseFloat(el.dataset.r);
+        const pour = Math.min(1, p * 1.45);
+        const x = startX * (1 - pour) + (i % 2 === 0 ? -12 : 12) * pour;
+        const y = startY * (1 - pour) + 70 * pour;
+        const scale = 1 - pour * 0.65;
+        const opacity = pour > 0.88 ? Math.max(0, 1 - (pour - 0.88) * 8) : 1;
+        el.style.transform = `translate(${x}px, ${y}px) rotate(${rot + pour * 180}deg) scale(${scale})`;
+        el.style.opacity = opacity;
+      });
+
+      const seal = Math.max(0, (p - 0.65) / 0.35);
+      bagTop.style.transform = `scaleY(${1 - seal * 0.82}) translateY(${-12 * (1 - seal)}px)`;
+      bag.style.transform = `scale(${1 + seal * 0.03})`;
+
+      if (p < 0.35) {
+        heroTitle.textContent = "من قلب المحمصة في الرياض";
+        heroSub.textContent = "اسحبي للأسفل لتشاهدي حبوب البن والهيل وهي تدخل داخل عبوة إكسير البن.";
+      } else if (p < 0.72) {
+        heroTitle.textContent = "ثلاثة إيحاءات، كيس واحد";
+        heroSub.textContent = "محاصيل مختصة ولمسة هيل سعودي تتجمع بدقة.";
+      } else {
+        heroTitle.textContent = "إكسير البن — ELIXIR BUNN";
+        heroSub.textContent = "جاهز للتحضير والطلب المباشر.";
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const cart = [];
+    const drawer = document.getElementById("drawer");
+    const renderCart = () => {
+      document.getElementById("cartCount").textContent = cart.length;
+      const box = document.getElementById("cartItems");
+      box.innerHTML = cart.length ? "" : "<p style='color:#766660;'>السلة فارغة حالياً.</p>";
+      let total = 0;
+      cart.forEach((item, idx) => {
+        total += item.price;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `<span>${item.name} — ${item.price} ر.س</span><button class="btn" style="padding:4px 10px;font-size:0.75rem;margin:0;" data-i="${idx}">حذف</button>`;
+        row.querySelector("button").onclick = () => { cart.splice(idx, 1); renderCart(); };
+        box.appendChild(row);
+      });
+      document.getElementById("cartTotal").textContent = total;
+    };
+
+    document.querySelectorAll(".add-btn").forEach(btn => {
+      btn.onclick = () => {
+        cart.push({ name: btn.dataset.name, price: Number(btn.dataset.price) });
+        renderCart();
+        drawer.classList.add("open");
+      };
+    });
+    document.getElementById("openCart").onclick = () => { renderCart(); drawer.classList.add("open"); };
+    document.getElementById("closeCart").onclick = () => drawer.classList.remove("open");
+    document.getElementById("checkoutWa").onclick = () => {
+      if (!cart.length) return;
+      const lines = cart.map(i => `• ${i.name} (${i.price} ر.س)`).join("\n");
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      const msg = `طلب جديد من واجهة إكسير البن:\n${lines}\nالإجمالي: ${total} ر.س`;
+      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+  </script>
+</body>
+</html>
